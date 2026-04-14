@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendaftaran Workshop Web Developer</title>
+    <style>
+        /* CSS Interaktif, Elegan, dan Beranimasi */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 40px 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 500px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .form-container:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.25);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 30px;
+            font-size: 26px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .form-container:hover h2::after {
+            width: 100px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #f9fafb;
+        }
+
+        input:focus, select:focus {
+            border-color: #667eea;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+            outline: none;
+            transform: scale(1.01);
+        }
+
+        input:focus + label, select:focus + label {
+            color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #e53e3e;
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .success {
+            color: #38a169;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            font-weight: 600;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Efek mengetik/isi otomatis */
+        input:not(:placeholder-shown):valid {
+            border-color: #38a169;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Pendaftaran Workshop Web Developer</h2>
+        <form id="registrationForm" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap..." required>
+                <div class="error" id="namaError">⚠️ Nama harus diisi minimal 3 karakter</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+                <div class="error" id="emailError">⚠️ Masukkan format email yang valid</div>
+            </div>
+
+            <div class="form-group">
+                <label for="telepon">Nomor Telepon</label>
+                <input type="tel" id="telepon" name="telepon" placeholder="08xxxxxxxxxx" required>
+                <div class="error" id="teleponError">⚠️ Nomor telepon harus 10-15 digit angka</div>
+            </div>
+
+            <div class="form-group">
+                <label for="pengalaman">Tingkat Pengalaman</label>
+                <select id="pengalaman" name="pengalaman" required>
+                    <option value="">Pilih tingkat pengalaman Anda</option>
+                    <option value="pemula">Pemula (Baru belajar)</option>
+                    <option value="menengah">Menengah (Sudah paham dasar)</option>
+                    <option value="mahir">Mahir (Sudah sering membuat project)</option>
+                </select>
+            </div>
+
+            <button type="submit">✨ Daftar Sekarang ✨</button>
+            <div class="success" id="successMessage">✅ Pendaftaran berhasil dikirim! Kami akan menghubungi Anda segera.</div>
+        </form>
+    </div>
+
+    <script>
+        // Validasi Input dengan JavaScript
+        function validateForm() {
+            let isValid = true;
+            
+            // Reset pesan error
+            document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+            document.getElementById('successMessage').style.display = 'none';
+
+            // Validasi Nama
+            const nama = document.getElementById('nama').value;
+            if (nama.length < 3) {
+                document.getElementById('namaError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validasi Email
+            const email = document.getElementById('email').value;
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validasi Telepon
+            const telepon = document.getElementById('telepon').value;
+            const teleponPattern = /^[0-9]{10,15}$/;
+            if (!teleponPattern.test(telepon)) {
+                document.getElementById('teleponError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Jika valid, tampilkan pesan sukses
+            if (isValid) {
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('registrationForm').reset();
+            }
+
+            return false; // Mencegah form submit default
+        }
+    </script>
+</body>
+</html>
